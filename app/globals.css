@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@theme{--color-ink:#1b2430;--color-civic:#0b3d91;--color-signal:#ffc72c;--color-street:#eef1f3;--font-sans:var(--font-body),sans-serif;--font-display:var(--font-head),sans-serif;}
+body{background:var(--color-street);color:var(--color-ink)}
+:focus-visible{outline:3px solid var(--color-civic);outline-offset:2px}
