@@ -1,6 +1,10 @@
 import { NextResponse } from "next/server";
-import { db } from "@/lib/store";
-export async function GET() { return NextResponse.json(db); }
+import { listIssues, createIssue } from "@/lib/store";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() { return NextResponse.json(await listIssues()); }
+
 export async function POST(req) {
   const b = await req.json();
   if (!b.title?.trim() || !b.description?.trim() || !b.location?.trim())
@@ -8,6 +12,5 @@ export async function POST(req) {
   const issue = { id: crypto.randomUUID(), status: "Open", createdAt: new Date().toISOString(),
     title: b.title.trim(), description: b.description.trim(), location: b.location.trim(),
     category: b.category || "Other", priority: b.priority || "Medium" };
-  db.unshift(issue);
-  return NextResponse.json(issue, { status: 201 });
+  return NextResponse.json(await createIssue(issue), { status: 201 });
 }
