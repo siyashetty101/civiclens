@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-const MODELS = ["gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"];
+const MODELS = ["gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-3.7-flash"];
 
 export async function POST(req) {
   const { text } = await req.json();
@@ -12,7 +12,7 @@ export async function POST(req) {
   const prompt = `You triage civic complaints for an Indian city. From the citizen's note, return JSON with keys:
 title (max 8 words), category (one of Roads, Water, Lighting, Waste, Safety, Other),
 priority (Low, Medium or High; High only if there is risk to life or safety),
-formalComplaint (a polite 3-4 sentence complaint addressed to the municipal authority).
+formalComplaint (a polite 2-3 sentence complaint addressed to the municipal authority).
 Note: """${text}"""`;
 
   let lastError = "";
@@ -21,9 +21,20 @@ Note: """${text}"""`;
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+          responseMimeType: "application/json",
+          maxOutputTokens: 800,
+},
+        }),
+        signal: AbortSignal.timeout(12000),
       });
-      if (!r.ok) { lastError = `${model} -> ${r.status}: ${await r.text()}`; console.error("AI error:", lastError); continue; }
+      if (!r.ok) {
+        lastError = `${model} -> ${r.status}: ${await r.text()}`;
+        console.error("AI error:", lastError);
+        continue;
+      }
       const data = await r.json();
       const raw = data.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
       const json = raw.replace(/```json|```/g, "").trim();

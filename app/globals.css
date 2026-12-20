@@ -1,4 +1,19 @@
 @import "tailwindcss";
-@theme{--color-ink:#1b2430;--color-civic:#0b3d91;--color-signal:#ffc72c;--color-street:#eef1f3;--font-sans:var(--font-body),sans-serif;--font-display:var(--font-head),sans-serif;}
+@theme{
+  --color-ink:#4a2c3f;      /* soft plum for text */
+  --color-civic:#db2777;    /* strong pink for navbar and main buttons */
+  --color-signal:#ffe08a;   /* butter yellow for the AI button and High badge */
+  --color-street:#fff0f6;   /* baby pink background */
+  --font-sans:var(--font-body),sans-serif;
+  --font-display:var(--font-head),sans-serif;
+}
 body{background:var(--color-street);color:var(--color-ink)}
 :focus-visible{outline:3px solid var(--color-civic);outline-offset:2px}
+
+/* cute rounded look */
+input,select,textarea,button{border-radius:1rem}
+article{border-radius:1.5rem;border:2px solid #fbcfe8;box-shadow:0 6px 0 #fbcfe8}
+header{border-radius:0 0 1.5rem 1.5rem}
+button:not([class*="underline"]){transition:transform .15s}
+button:not([class*="underline"]):hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){button{transition:none!important}}

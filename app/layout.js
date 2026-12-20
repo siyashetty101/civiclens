@@ -2,8 +2,9 @@ import "./globals.css";
 import { Archivo, Source_Sans_3 } from "next/font/google";
 import { IssuesProvider } from "@/context/IssuesContext";
 import Navbar from "@/components/Navbar";
-const head = Archivo({ subsets: ["latin"], variable: "--font-head", weight: ["700", "800"] });
-const body = Source_Sans_3({ subsets: ["latin"], variable: "--font-body" });
+import { Comfortaa, Nunito } from "next/font/google";
+const head = Comfortaa({ subsets: ["latin"], variable: "--font-head", weight: ["600", "700"] });
+const body = Nunito({ subsets: ["latin"], variable: "--font-body" });
 export const metadata = { title: "CivicLens: report and track local issues" };
 export default function RootLayout({ children }) {
   return (
