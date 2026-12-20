@@ -1,19 +1,30 @@
-# CivicLens
-Citizens report local civic issues (potholes, streetlights, waste). Gemini triages each report and drafts a formal complaint.
+# CivicLens 
 
-**Stack:** Next.js 15 (App Router), React 19, Tailwind CSS 4, Context API, REST route handlers, Google Gemini.
+Report and track local civic issues like potholes, broken streetlights and uncollected garbage. AI reads a citizen's plain-text description, fills in the report, and drafts a formal complaint for the municipal office.
 
-## Run
-1. `npm install`
-2. Copy `.env.example` to `.env.local` and add a free key from https://aistudio.google.com
-3. `npm run dev` then open http://localhost:3000
+**Live app:** (https://civiclens-neon-delta.vercel.app/)
+**Repository:** https://github.com/siyashetty101/civiclens
 
-## Where each requirement lives
-- Context: `context/IssuesContext.js` (createContext, Provider, useContext)
-- CRUD + fetch + loading/error: `context/IssuesContext.js`, `app/api/issues/**`
-- Controlled form + validation: `app/report/page.js`
-- AI feature (categorise, prioritise, draft complaint): `app/api/ai/analyze/route.js`
-- Reusable components, routing, conditional/list rendering: `components/`, `app/`
+## The problem
 
-## Deploy
-Push to GitHub, import into Vercel, set `GEMINI_API_KEY`. Note: the in-memory store resets on redeploy; use a hosted DB for persistence.
+Reporting a civic issue is slow and unclear. People don't know which category it falls under, how urgent it is, or how to word a complaint so authorities take it seriously. CivicLens removes that friction: describe the problem in a sentence, and the app does the rest.
+
+## Features
+
+- **Report issues** with a validated, controlled form
+- **AI triage:** Gemini suggests a title, category (Roads, Water, Lighting, Waste, Safety, Other) and priority (High only when there is risk to safety)
+- **AI complaint drafting:** a polite 2-3 sentence complaint addressed to the municipal authority, with a copy button
+- **Full CRUD:** create, view, update status (Open, In progress, Resolved) and delete issues
+- **Search and filter** by title, area, category or status
+- **Live open-issue count** in the navbar
+- **Loading, error and retry states** throughout
+- **Responsive layout** for desktop and mobile
+
+## Tech stack
+
+| Area | Technology |
+|---|---|
+| Framework | Next.js 15 (App Router), React 19 |
+| Styling | Tailwind CSS 4 (Flexbox and Grid) |
+| State | React Hooks (`useState`, `useEffect`) and Context API |
+| API | Next.js route handlers (REST), Fetch
