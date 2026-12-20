@@ -17,3 +17,8 @@ header{border-radius:0 0 1.5rem 1.5rem}
 button:not([class*="underline"]){transition:transform .15s}
 button:not([class*="underline"]):hover{transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){button{transition:none!important}}
+/* mobile overflow fixes */
+html, body { max-width: 100%; overflow-x: hidden; }
+img, input, select, textarea, button { max-width: 100%; }
+.grid > * { min-width: 0; }
+h1, h2, h3, p, label, span { overflow-wrap: anywhere; }

@@ -13,7 +13,7 @@ export default function Navbar() {
     <header className="bg-civic text-white">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="font-display text-2xl font-extrabold">CivicLens</Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1">
           {link("/", `Issues (${open} open)`)}
           {link("/report", "Report an issue")}
         </div>

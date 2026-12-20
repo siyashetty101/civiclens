@@ -6,6 +6,7 @@ import { Comfortaa, Nunito } from "next/font/google";
 const head = Comfortaa({ subsets: ["latin"], variable: "--font-head", weight: ["600", "700"] });
 const body = Nunito({ subsets: ["latin"], variable: "--font-body" });
 export const metadata = { title: "CivicLens: report and track local issues" };
+export const viewport = { width: "device-width", initialScale: 1 };
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${head.variable} ${body.variable}`}>
